@@ -1,55 +1,42 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../budget/presentation/controllers/budget_controller.dart';
-import '../../../data_management/domain/repositories/backup_repository.dart';
-import '../../../onboarding/presentation/controllers/onboarding_controller.dart';
 import '../../domain/entities/expense.dart';
-import '../controllers/expenses_controller.dart';
+import '../../providers/expense_providers.dart';
 import 'add_expense_page.dart';
 import 'home_page.dart';
 import 'receipts_page.dart';
 import '../../../data_management/presentation/pages/data_page.dart';
 
-/// Bottom-nav shell: Home / Receipts / Your Data, with the + button
-/// opening the add-expense page.
-class MainScreen extends StatefulWidget {
-  final ExpensesController expensesController;
-  final BudgetController budgetController;
-  final OnboardingController onboardingController;
-  final BackupRepository backupRepository;
-
-  const MainScreen({
-    super.key,
-    required this.expensesController,
-    required this.budgetController,
-    required this.onboardingController,
-    required this.backupRepository,
-  });
+class MainScreen extends ConsumerStatefulWidget {
+  const MainScreen({super.key});
 
   @override
-  State<MainScreen> createState() => _MainScreenState();
+  ConsumerState<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainScreenState extends ConsumerState<MainScreen> {
   int _tab = 0;
 
   Future<void> _openAdd({Expense? existing}) async {
+    final expenses = ref.read(expensesProvider);
     final result = await Navigator.push<Expense>(
       context,
       MaterialPageRoute(
         builder: (_) => AddExpensePage(
           existing: existing,
-          expenses: widget.expensesController.expenses,
+          expenses: expenses,
         ),
       ),
     );
     if (result == null) return;
+    final notifier = ref.read(expensesProvider.notifier);
     if (existing != null) {
-      await widget.expensesController.update(result);
+      await notifier.update(result);
     } else {
-      await widget.expensesController.add(result);
+      await notifier.add(result);
     }
   }
 
@@ -57,22 +44,10 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _tab == 0
-          ? HomePage(
-              expensesController: widget.expensesController,
-              budgetController: widget.budgetController,
-              onEdit: (e) => _openAdd(existing: e),
-            )
+          ? HomePage(onEdit: (e) => _openAdd(existing: e))
           : _tab == 1
-              ? ReceiptsPage(
-                  controller: widget.expensesController,
-                  onEdit: (e) => _openAdd(existing: e),
-                )
-              : DataPage(
-                  expensesController: widget.expensesController,
-                  budgetController: widget.budgetController,
-                  onboardingController: widget.onboardingController,
-                  backupRepository: widget.backupRepository,
-                ),
+              ? ReceiptsPage(onEdit: (e) => _openAdd(existing: e))
+              : const DataPage(),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _openAdd(),
         backgroundColor: AppColors.tangerine,

@@ -1,34 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/candy_widgets.dart';
-import '../../../budget/presentation/controllers/budget_controller.dart';
+import '../../../budget/providers/budget_providers.dart';
 import '../../../expenses/domain/entities/expense.dart';
-import '../../../expenses/presentation/controllers/expenses_controller.dart';
-import '../controllers/onboarding_controller.dart';
+import '../../../expenses/providers/expense_providers.dart';
+import '../../providers/onboarding_providers.dart';
 
-/// First-launch onboarding: 4 concrete screens, no generic copy.
-/// Page 4 sets the budget and an optional first expense, then
-/// marks onboarding done through the controller.
-class OnboardingPage extends StatefulWidget {
-  final BudgetController budgetController;
-  final ExpensesController expensesController;
-  final OnboardingController onboardingController;
-
-  const OnboardingPage({
-    super.key,
-    required this.budgetController,
-    required this.expensesController,
-    required this.onboardingController,
-  });
+class OnboardingPage extends ConsumerStatefulWidget {
+  const OnboardingPage({super.key});
 
   @override
-  State<OnboardingPage> createState() => _OnboardingPageState();
+  ConsumerState<OnboardingPage> createState() => _OnboardingPageState();
 }
 
-class _OnboardingPageState extends State<OnboardingPage> {
+class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   final _page = PageController();
   int _idx = 0;
   final _budgetCtl = TextEditingController(
@@ -40,22 +29,22 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Future<void> _finish() async {
     final b = double.tryParse(_budgetCtl.text);
     if (b != null && b > 0) {
-      await widget.budgetController.set(b);
+      await ref.read(budgetProvider.notifier).set(b);
     }
     if (_firstTitle.text.trim().isNotEmpty) {
       final a = double.tryParse(_firstAmount.text) ?? 0;
       if (a > 0) {
-        await widget.expensesController.add(Expense(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          title: _firstTitle.text.trim(),
-          amount: a,
-          date: DateTime.now(),
-          category: AppConstants.defaultCategory,
-          note: '',
-        ));
+        await ref.read(expensesProvider.notifier).add(Expense(
+              id: DateTime.now().millisecondsSinceEpoch.toString(),
+              title: _firstTitle.text.trim(),
+              amount: a,
+              date: DateTime.now(),
+              category: AppConstants.defaultCategory,
+              note: '',
+            ));
       }
     }
-    await widget.onboardingController.complete();
+    await ref.read(onboardingProvider.notifier).complete();
   }
 
   @override
