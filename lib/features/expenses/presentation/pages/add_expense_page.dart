@@ -9,8 +9,6 @@ import '../../domain/entities/expense.dart';
 import '../widgets/candy_calendar_picker.dart';
 import '../widgets/category_colors.dart';
 
-/// Add / edit an expense: name, amount, date (custom calendar),
-/// category chips, optional note.
 class AddExpensePage extends StatefulWidget {
   final Expense? existing;
   final List<Expense> expenses;

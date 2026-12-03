@@ -11,8 +11,6 @@ import '../../../expenses/data/models/expense_model.dart';
 import '../../../expenses/domain/entities/expense.dart';
 import '../../../expenses/domain/repositories/expense_repository.dart';
 
-/// Backup over the system share sheet and file picker. No Drive API,
-/// no account — the user shares the exported file himself.
 class BackupRepositoryImpl implements BackupRepository {
   final ExpenseRepository expenseRepository;
   final BudgetRepository budgetRepository;

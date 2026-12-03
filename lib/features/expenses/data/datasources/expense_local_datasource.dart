@@ -5,8 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../../core/constants/app_constants.dart';
 import '../models/expense_model.dart';
 
-/// Local-only storage for expenses. Everything lives in
-/// SharedPreferences on this phone — no server, no cloud.
 class ExpenseLocalDataSource {
   final SharedPreferences prefs;
 

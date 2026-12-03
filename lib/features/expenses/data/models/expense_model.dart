@@ -1,7 +1,5 @@
 import '../../domain/entities/expense.dart';
 
-/// Data model: the Expense entity plus JSON mapping. Only the data
-/// layer knows about JSON — the domain entity stays clean.
 class ExpenseModel extends Expense {
   const ExpenseModel({
     required super.id,

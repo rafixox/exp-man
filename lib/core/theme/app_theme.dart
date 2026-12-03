@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../constants/app_colors.dart';
 
-/// Candy Pop typography: huge lowercase Bricolage Grotesque 800.
 TextStyle candy(
   double size, {
   Color color = AppColors.ink,

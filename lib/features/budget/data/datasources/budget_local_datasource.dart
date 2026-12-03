@@ -2,7 +2,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/constants/app_constants.dart';
 
-/// Local-only storage for the monthly budget.
 class BudgetLocalDataSource {
   final SharedPreferences prefs;
 

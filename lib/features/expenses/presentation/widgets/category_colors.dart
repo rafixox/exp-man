@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_colors.dart';
 
-/// Flat colour per category, from the Candy Pop palette.
 Color categoryColor(String category) {
   switch (category) {
     case 'food & drink':

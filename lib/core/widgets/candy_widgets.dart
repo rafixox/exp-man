@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../theme/app_theme.dart';
 
-/// The contrasting pill word from the Candy Pop spec: ink outline,
-/// hard offset shadow, one word per headline.
 Widget pillWord(String word, Color bg, {Color fg = AppColors.ink}) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),

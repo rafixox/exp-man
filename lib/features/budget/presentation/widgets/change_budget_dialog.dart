@@ -4,7 +4,6 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/candy_widgets.dart';
 
-/// Shared "monthly budget" dialog used by Home and Your Data.
 Future<double?> showChangeBudgetDialog(
   BuildContext context,
   double currentBudget,

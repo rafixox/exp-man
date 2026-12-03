@@ -3,7 +3,6 @@ import '../../domain/repositories/expense_repository.dart';
 import '../datasources/expense_local_datasource.dart';
 import '../models/expense_model.dart';
 
-/// The only place that knows expenses are stored in SharedPreferences.
 class ExpenseRepositoryImpl implements ExpenseRepository {
   final ExpenseLocalDataSource dataSource;
 

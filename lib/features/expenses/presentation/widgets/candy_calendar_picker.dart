@@ -6,10 +6,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/candy_widgets.dart';
 import '../../domain/entities/expense.dart';
 
-/// Custom Candy Pop calendar picker — ink borders, hard shadow,
-/// cobalt selected day, lime today, orange dot on days with expenses.
-/// Month and year are Flutter-rendered dropdown pills, never the
-/// native OS picker or menus.
 class CandyCalendarPicker extends StatefulWidget {
   final DateTime initial;
   final List<Expense> expenses;
@@ -41,7 +37,7 @@ class _CandyCalendarPickerState extends State<CandyCalendarPicker> {
   @override
   Widget build(BuildContext context) {
     final first = DateTime(_view.year, _view.month, 1);
-    final startOffset = first.weekday % 7; // Sunday start
+    final startOffset = first.weekday % 7;
     final daysInMonth = DateTime(_view.year, _view.month + 1, 0).day;
     final today = DateTime.now();
     final hasExpense =

@@ -5,7 +5,6 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/candy_widgets.dart';
 
-/// Yellow monthly-budget card with progress bar and a change button.
 class BudgetCard extends StatelessWidget {
   final double budget;
   final double monthTotal;

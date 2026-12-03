@@ -1,5 +1,3 @@
-/// Pure domain entity. No JSON, no Flutter, no storage knowledge —
-/// the data layer maps to/from this.
 class Expense {
   final String id;
   final String title;

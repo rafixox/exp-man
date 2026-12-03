@@ -1,7 +1,5 @@
 import '../entities/expense.dart';
 
-/// Value object for one calendar month: total spent, count, and
-/// spend grouped by category (highest first).
 class MonthSummary {
   final double total;
   final int count;
@@ -14,7 +12,6 @@ class MonthSummary {
   });
 }
 
-/// Pure domain calculation — no I/O, easily unit-testable.
 class GetMonthSummary {
   MonthSummary call(List<Expense> expenses, DateTime month) {
     final monthExpenses = expenses

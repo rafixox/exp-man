@@ -6,8 +6,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/expense.dart';
 import 'category_colors.dart';
 
-/// One expense row: coloured category square, title, category + date,
-/// note, amount. Tapping opens the edit page.
 class ExpenseRow extends StatelessWidget {
   final Expense expense;
   final ValueChanged<Expense> onEdit;

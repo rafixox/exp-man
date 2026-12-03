@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Candy Pop Social — flat saturated colours, no gradients.
 class AppColors {
   AppColors._();
 

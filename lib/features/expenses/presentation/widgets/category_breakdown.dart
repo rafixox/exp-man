@@ -6,7 +6,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../domain/usecases/get_month_summary.dart';
 import 'category_colors.dart';
 
-/// Cobalt "where it went" section: one row per category, highest first.
 class CategoryBreakdown extends StatelessWidget {
   final MonthSummary summary;
 
